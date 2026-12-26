@@ -154,19 +154,15 @@
       </div>
 
       <div class="field">
-        <label for="studentName">Your name or code <span>/ Nome o codice</span></label>
-        <input id="studentName" autocomplete="name" maxlength="60" placeholder="Example: Maria R." required>
+        <label for="studentName">Name and surname <span>/ Nome e cognome</span></label>
+        <input id="studentName" autocomplete="name" maxlength="60" placeholder="Example: Maria Rossi" required>
       </div>
 
-      <div class="field" id="codeField" hidden>
-        <label for="classCode">Class code <span>/ Codice classe</span></label>
-        <input id="classCode" autocomplete="off" maxlength="40" placeholder="Code from your teacher">
-      </div>
     </form>
 
     <section class="recorder" aria-label="Voice recorder">
       <div class="timer" id="timer">00:00</div>
-      <p class="limit">Maximum 2 minutes · Massimo 2 minuti</p>
+      <p class="limit">Maximum 1 minute 30 seconds · Massimo 1 minuto e 30 secondi</p>
       <div class="meter" aria-hidden="true"><div id="level"></div></div>
 
       <button class="record" id="recordBtn" type="button">● Record / Registra</button>
@@ -191,16 +187,14 @@
       La registrazione resta su questo dispositivo finché non premi Invia.
     </p>
   </main>
-  <footer>Voice Recorder Silandro · Prototype v1</footer>
+  <footer>Voice Recorder Silandro · Prototype v2</footer>
 
   <script src="config.js"></script>
   <script>
-    const MAX_SECONDS = 120;
+    const MAX_SECONDS = 90;
     const className = document.querySelector('#className');
     const unit = document.querySelector('#unit');
     const studentName = document.querySelector('#studentName');
-    const classCode = document.querySelector('#classCode');
-    const codeField = document.querySelector('#codeField');
     const recordBtn = document.querySelector('#recordBtn');
     const stopBtn = document.querySelector('#stopBtn');
     const againBtn = document.querySelector('#againBtn');
@@ -225,7 +219,6 @@
     let durationSeconds = 0;
 
     const config = window.VOICE_RECORDER_CONFIG || {};
-    if (config.requireClassCode) codeField.hidden = false;
 
     function fillUnits() {
       const max = className.value === 'Inglese III' ? 6 : 8;
@@ -386,14 +379,9 @@
     }
 
     function validateStudent() {
-      if (!studentName.value.trim()) {
+      if (studentName.value.trim().split(/\s+/).filter(Boolean).length < 2) {
         studentName.focus();
-        setStatus('Write your name or code first.<br>Scrivi prima il tuo nome o codice.', true);
-        return false;
-      }
-      if (config.requireClassCode && !classCode.value.trim()) {
-        classCode.focus();
-        setStatus('Write the class code first.<br>Scrivi prima il codice classe.', true);
+        setStatus('Write your name and surname first.<br>Scrivi prima nome e cognome.', true);
         return false;
       }
       return true;
@@ -434,7 +422,6 @@
           className: className.value,
           unit: unit.value,
           studentName: studentName.value.trim(),
-          classCode: classCode.value.trim(),
           fileName: name,
           mimeType: audioBlob.type,
           durationSeconds: Math.round(durationSeconds),

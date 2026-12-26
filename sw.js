@@ -1,4 +1,4 @@
-const CACHE = 'voice-recorder-silandro-v1';
+const CACHE = 'voice-recorder-silandro-v2';
 const ASSETS = ['./', './index.html', './config.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {
